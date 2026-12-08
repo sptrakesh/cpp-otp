@@ -70,6 +70,17 @@ namespace totp
     /// input or a timestamp earlier than T0.
     [[nodiscard]] bool verify( std::string_view otp, TimePoint t, uint8_t window = 0 ) const;
 
+    /// Verify @p otp at current timestamp.
+    /// @param window Number of adjacent time steps accepted on each side to allow
+    ///               for clock drift / network delay (RFC 6238 section 5.2).
+    ///               0 = exact time step only.
+    /// Comparison is constant-time. Returns false (never throws) for malformed
+    /// input or a timestamp earlier than T0.
+    [[nodiscard]] bool verify( std::string_view otp, uint8_t window = 0 ) const
+    {
+      return verify( otp, TimePoint{ std::chrono::duration_cast<std::chrono::milliseconds>( std::chrono::system_clock::now().time_since_epoch() ) }, window );
+    }
+
     /// The time-step counter T = floor((t - T0) / X) for timestamp @p t.
     /// @throws std::out_of_range if @p t is earlier than T0.
     [[nodiscard]] std::uint64_t timeStepCounter( TimePoint t ) const;
