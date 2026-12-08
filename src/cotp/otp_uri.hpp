@@ -40,59 +40,76 @@ namespace cotp
 {
 
 // encodes given string into url-safe data
-std::string urlencode(std::string const& text);
+  std::string urlencode( std::string const& text );
 
 // encodes given byte vector into url-safe data
-std::string urlencode(std::vector<char> const& bytes);
+  std::string urlencode( std::vector<char> const& bytes );
 
 // decodes url-safe data to string
 // works for ascii only
-std::string urldecode(std::string const& str);
+  std::string urldecode( std::string const& str );
 
-class OTP_URI
-{
-	friend std::ostream& operator<<(std::ostream& os, OTP_URI const& obj);
+  class OTP_URI
+  {
+    friend std::ostream& operator<<( std::ostream& os, OTP_URI const& obj );
 
-	public:
-		OTP_URI();
-		OTP_URI(std::string const& uri);
-		~OTP_URI() = default;
-	    OTP_URI(const OTP_URI&) = default;                  // copy constructor
-	    OTP_URI& operator=(const OTP_URI& other) = default; // assignment operator
-	    OTP_URI(OTP_URI&& other) = default;                 // move constructor
-	    OTP_URI& operator=(OTP_URI&& other) = default;      // move assignment operator
+  public:
+    OTP_URI();
 
-	    std::string const& get_type() const;
-	    std::string const& get_account() const;
-	    std::string const& get_secret() const;
-	    std::string const& get_issuer() const;
-	    std::string const& get_algorithm() const;
-	    size_t get_digits() const;
-	    size_t get_counter() const;
-	    size_t get_period() const;
+    OTP_URI( std::string const& uri );
 
-	    void set_type(std::string value);
-	    void set_account(std::string value);
-	    void set_secret(std::string value);
-	    void set_issuer(std::string value);
-	    void set_algorithm(std::string value);
-	    void set_digits(size_t value);
-	    void set_counter(size_t value);
-	    void set_period(size_t value);
+    ~OTP_URI() = default;
 
-	    std::string get_uri() const;
+    OTP_URI( const OTP_URI& ) = default;                  // copy constructor
+    OTP_URI& operator=( const OTP_URI& other ) = default; // assignment operator
+    OTP_URI( OTP_URI&& other ) = default;                 // move constructor
+    OTP_URI& operator=( OTP_URI&& other ) = default;      // move assignment operator
 
-	private:
-		std::string m_type;
-		std::string m_account;
-		std::string m_secret;
-		std::string m_issuer;
-		std::string m_algorithm;
-		size_t m_digits;
-		size_t m_counter;
-		size_t m_period;
+    std::string const& get_type() const;
 
-		void parse(std::string const& uri);
-};
+    std::string const& get_account() const;
+
+    std::string const& get_secret() const;
+
+    std::string const& get_issuer() const;
+
+    std::string const& get_algorithm() const;
+
+    size_t get_digits() const;
+
+    size_t get_counter() const;
+
+    size_t get_period() const;
+
+    void set_type( std::string value );
+
+    void set_account( std::string value );
+
+    void set_secret( std::string value );
+
+    void set_issuer( std::string value );
+
+    void set_algorithm( std::string value );
+
+    void set_digits( size_t value );
+
+    void set_counter( size_t value );
+
+    void set_period( size_t value );
+
+    std::string get_uri() const;
+
+  private:
+    std::string m_type;
+    std::string m_account;
+    std::string m_secret;
+    std::string m_issuer;
+    std::string m_algorithm;
+    size_t m_digits;
+    size_t m_counter;
+    size_t m_period;
+
+    void parse( std::string const& uri );
+  };
 
 }

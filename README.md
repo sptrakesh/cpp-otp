@@ -139,7 +139,7 @@ location.
 ```shell
 cmake -DCMAKE_INSTALL_PREFIX=/usr/local/spt -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=OFF -S . -B build
 cmake --build build --parallel
-(cd build; sudo make install)
+sudo cmake --install build
 ```
 
 ## TODO
