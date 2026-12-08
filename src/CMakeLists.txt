@@ -3,7 +3,7 @@ file(GLOB_RECURSE cpp-otp_SRCS *.cpp *.hpp)
 add_library(${Target_Name} STATIC ${cpp-otp_SRCS})
 
 target_compile_definitions(${Target_Name}
-    PRIVATE _FORTIFY_SOURCE=2
+  PRIVATE _FORTIFY_SOURCE=2
 )
 
 set_target_properties(${Target_Name} PROPERTIES OUTPUT_NAME cotp)

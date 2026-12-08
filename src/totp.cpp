@@ -289,7 +289,7 @@ namespace totp
   // ----------------------------------------------------------------- TOTP ----
   TOTP::TOTP( std::vector<std::uint8_t> secret, uint8_t digits, std::chrono::seconds timeStep,
     TimePoint t0, Algorithm alg )
-    : secret_( std::move( secret ) ), digits_( digits ), timeStep_( timeStep ), t0_( t0 ), alg_( alg )
+    : secret_( std::move( secret ) ), timeStep_( timeStep ), t0_( t0 ), digits_( digits ), alg_( alg )
   {
     if ( secret_.empty() ) throw std::invalid_argument( "totp: secret must not be empty" );
     // Dynamic truncation yields a 31-bit value (max 2147483647), so >10 digits is meaningless.
@@ -320,9 +320,9 @@ namespace totp
   std::uint64_t TOTP::timeStepCounter( TimePoint t ) const
   {
     if ( t < t0_ ) throw std::out_of_range( "totp: timestamp precedes T0" );
-    const auto elapsedMs = static_cast<std::uint64_t>(( t - t0_ ).count());
+    const auto elapsedMs = static_cast<std::uint64_t>( ( t - t0_ ).count() );
     const auto stepMs = static_cast<std::uint64_t>(
-      std::chrono::duration_cast<std::chrono::milliseconds>( timeStep_ ).count());
+      std::chrono::duration_cast<std::chrono::milliseconds>( timeStep_ ).count() );
     return elapsedMs / stepMs; // floor, since both are non-negative
   }
 
@@ -331,23 +331,23 @@ namespace totp
     ptotp::Bytes msg( 8 );
     for ( int i = 7; i >= 0; --i )
     {
-      msg[static_cast<std::size_t>(i)] = static_cast<std::uint8_t>(counter & 0xff);
+      msg[static_cast<std::size_t>(i)] = static_cast<std::uint8_t>( counter & 0xff );
       counter >>= 8;
     }
     const auto mac = ptotp::hmac( alg_, secret_, msg );
 
     // Dynamic truncation (RFC 4226 section 5.3).
     const std::size_t offset = mac.back() & 0x0f;
-    const std::uint32_t binary = ( static_cast<std::uint32_t>(mac[offset] & 0x7f) << 24 ) |
-        ( static_cast<std::uint32_t>(mac[offset + 1]) << 16 ) |
-        ( static_cast<std::uint32_t>(mac[offset + 2]) << 8 ) |
-        static_cast<std::uint32_t>(mac[offset + 3]);
+    const std::uint32_t binary = ( static_cast<std::uint32_t>( mac[offset] & 0x7f) << 24 ) |
+        ( static_cast<std::uint32_t>( mac[offset + 1]) << 16 ) |
+        ( static_cast<std::uint32_t>( mac[offset + 2]) << 8 ) |
+        static_cast<std::uint32_t>( mac[offset + 3]);
     std::uint64_t value = binary % ptotp::pow10( digits_ );
 
     std::string out( digits_, '0' );
     for ( std::size_t i = digits_; i-- > 0 && value; )
     {
-      out[i] = static_cast<char>('0' + value % 10);
+      out[i] = static_cast<char>( '0' + value % 10 );
       value /= 10;
     }
     return out;
@@ -355,7 +355,7 @@ namespace totp
 
   std::string TOTP::generate( TimePoint t ) const { return hotp( timeStepCounter( t ) ); }
 
-  bool TOTP::verify( std::string_view otp, TimePoint t, unsigned window ) const
+  bool TOTP::verify( std::string_view otp, TimePoint t, uint8_t window ) const
   {
     if ( otp.size() != digits_ || t < t0_ ) return false;
     for ( char ch : otp )
@@ -371,7 +371,7 @@ namespace totp
       const std::string expected = hotp( c );
       unsigned char diff = 0; // constant-time compare
       for ( std::size_t i = 0; i < digits_; ++i )
-        diff |= static_cast<unsigned char>(expected[i] ^ otp[i]);
+        diff |= static_cast<unsigned char>( expected[i] ^ otp[i] );
       match |= ( diff == 0 ); // keep scanning: do not leak which step matched
       if ( c == hi ) break;
     }
@@ -403,7 +403,7 @@ namespace totp
       if ( bits >= 8 )
       {
         bits -= 8;
-        out.push_back( static_cast<std::uint8_t>(buffer >> bits) );
+        out.push_back( static_cast<std::uint8_t>( buffer >> bits ) );
         buffer &= ( 1u << bits ) - 1u;
       }
     }

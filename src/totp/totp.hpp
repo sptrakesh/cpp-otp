@@ -68,7 +68,7 @@ namespace totp
     ///               0 = exact time step only.
     /// Comparison is constant-time. Returns false (never throws) for malformed
     /// input or a timestamp earlier than T0.
-    [[nodiscard]] bool verify( std::string_view otp, TimePoint t, unsigned window = 0 ) const;
+    [[nodiscard]] bool verify( std::string_view otp, TimePoint t, uint8_t window = 0 ) const;
 
     /// The time-step counter T = floor((t - T0) / X) for timestamp @p t.
     /// @throws std::out_of_range if @p t is earlier than T0.
@@ -86,9 +86,9 @@ namespace totp
     [[nodiscard]] std::string hotp( std::uint64_t counter ) const; // RFC 4226
 
     std::vector<std::uint8_t> secret_;
-    uint8_t digits_;
     std::chrono::seconds timeStep_;
     TimePoint t0_;
+    uint8_t digits_;
     Algorithm alg_;
   };
 } // namespace totp
